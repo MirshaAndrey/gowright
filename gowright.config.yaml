@@ -1,0 +1,33 @@
+# gowright.config.yaml
+# Reference configuration — copy to your project root and customise.
+
+browser:
+  headless: true          # false to watch tests run in a visible window
+  slow_mo_ms: 0           # delay between actions in ms (useful for debugging)
+  timeout_s: 30           # default action/navigation timeout in seconds
+  args:
+    - "--window-size=1440,900"
+    - "--disable-dev-shm-usage"   # recommended for Docker / CI
+
+# Base URL prepended to page.Goto() calls that start with "/"
+base_url: "https://staging.example.com"
+
+# Global retry count for Retry() and RetryWithPage()
+retries: 2
+
+screenshots:
+  on_failure: true
+  dir: "testdata/screenshots"
+
+snapshots:
+  dir: "testdata/snapshots"
+  threshold: 0.1          # % of pixels allowed to differ before failing
+
+reporters:
+  html:
+    enabled: true
+    output: "testdata/report.html"
+    title:  "My E2E Test Suite"
+  allure:
+    enabled: false
+    output_dir: "allure-results"
